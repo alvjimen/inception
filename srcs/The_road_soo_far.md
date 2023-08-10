@@ -1,0 +1,3 @@
+- wordpress with env I should solve this works.
+- https://wp-cli.org/ for install wp.
+- Error with the database 
