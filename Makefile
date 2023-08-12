@@ -1,0 +1,65 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: user <marvin@42.fr>                        +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2023/08/11 18:39:55 by user              #+#    #+#              #
+#    Updated: 2023/08/12 15:51:33 by user             ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+
+MAKEFLAGS				:=	--no-print-directory
+## ANSI
+CSI						:=	\033[
+FOREGROUND				:=	3
+BACKGROUND				:=	4
+BLINK					:=	5
+UNBLINK					:=	25
+FOREGROUND_BRIGHT		:=	9
+BACKGROUND_BRIGHT		:=	10
+FORE/BACKGROUND_SET		:=	8
+						#red_number 0-255;green_number 0-255; blue_number 0-255;
+RGB						:=	;2;#255;0;0
+3-4BITS					:=	:5:#nm
+BLACK					:=	0
+RED						:=	1
+GREEN					:=	2
+YELLOW					:=	3
+BLUE					:=	4
+MAGENTA					:=	5
+LIGHT_BLUE				:=	6
+END						:=	m
+#END ANSI
+SHELL					:=	/bin/sh
+DIR_DUP					=	mkdir -p $(@D)
+END-RULE				=	@echo "$(CSI)$(BLINK)$(END)🎉🎊$(CSI)$(UNBLINK)$(END)$(CSI)$(FOREGROUND)$(GREEN)$(END) $@ $(CSI)$(END)$(CSI)$(BLINK)$(END)🎊$(CSI)$(UNBLINK)$(END)"
+
+COMPOSE					:= srcs/docker-compose.yml
+
+all: up
+
+config:
+	docker compose -f $(COMPOSE) config
+up:
+	docker compose -f $(COMPOSE) up --build
+upd:
+	docker compose -f $(COMPOSE) up --build -d
+tls:
+	wget --secure-protocol=TLSv1_2 https://alvjimen.42.fr --no-check-certificate && rm index.html
+	wget --secure-protocol=TLSv1_3 https://alvjimen.42.fr --no-check-certificate && rm index.html
+	echo "This should give an error"
+	wget --secure-protocol=SSLv2 https://alvjimen.42.fr --no-check-certificate && rm index.html
+	wget http://alvjimen.42.fr && rm index.html
+
+
+clean:
+	docker compose -f $(COMPOSE) down --volumes
+
+fclean: clean
+	docker container prune -f
+	docker system prune -af
+
+.PHONY: all up clean fclean config tls

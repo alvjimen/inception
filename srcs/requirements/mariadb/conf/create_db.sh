@@ -7,14 +7,13 @@ mysql_install_db
 #Check if the database exists
 
 if [ -d "/var/lib/mysql/$MYSQL_DATABASE" ]
-then 
-
+then
 	echo "Database already exists"
 else
 
 # Set root option so that connexion without root password is not possible
 
-mysql_secure_installation <<_EOF_
+mysql_secure_installation << _EOF_
 
 Y
 $MYSQL_ROOT_PASSWORD
