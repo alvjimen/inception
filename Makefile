@@ -6,7 +6,7 @@
 #    By: user <marvin@42.fr>                        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/08/11 18:39:55 by user              #+#    #+#              #
-#    Updated: 2023/08/12 15:51:33 by user             ###   ########.fr        #
+#    Updated: 2023/08/12 16:50:02 by user             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -57,6 +57,7 @@ tls:
 
 clean:
 	docker compose -f $(COMPOSE) down --volumes
+	sudo rm -rf ~/data/srcs_*/*
 
 fclean: clean
 	docker container prune -f
