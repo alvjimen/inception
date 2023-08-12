@@ -1,4 +1,4 @@
-FROM debian:buster
+FROM debian:bullseye
 
 #Install necessary package from php
 
@@ -31,4 +31,4 @@ RUN	cd /var/www/html/\
 RUN chmod +x /usr/local/bin/create_wordpress.sh
 ENTRYPOINT ["create_wordpress.sh"]
 
-CMD [ "/usr/sbin/php-fpm7.3", "-F" ]
+CMD [ "/usr/sbin/php-fpm7.4", "-F" ]

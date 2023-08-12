@@ -6,8 +6,8 @@ then
 else
 	echo "configuration wordpress ..."
 	#Update configuration file
-	rm -rf /etc/php/7.3/fpm/pool.d/www.conf
-	mv /var/www/html/www.conf /etc/php/7.3/fpm/pool.d/
+	rm -rf /etc/php/7.4/fpm/pool.d/www.conf
+	mv /var/www/html/www.conf /etc/php/7.4/fpm/pool.d/
 
 	#Inport env variables in the config file
 	cd /var/www/html/wordpress

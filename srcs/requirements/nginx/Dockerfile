@@ -1,5 +1,5 @@
 #Precise with what our image will be built
-FROM debian:buster
+FROM debian:bullseye
 
 #Install nginx with RUN
 RUN apt-get update && apt-get -y install nginx \
