@@ -6,7 +6,7 @@
 #    By: user <marvin@42.fr>                        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/08/11 18:39:55 by user              #+#    #+#              #
-#    Updated: 2023/08/12 16:50:02 by user             ###   ########.fr        #
+#    Updated: 2023/08/14 16:11:17 by user             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -38,6 +38,7 @@ DIR_DUP					=	mkdir -p $(@D)
 END-RULE				=	@echo "$(CSI)$(BLINK)$(END)🎉🎊$(CSI)$(UNBLINK)$(END)$(CSI)$(FOREGROUND)$(GREEN)$(END) $@ $(CSI)$(END)$(CSI)$(BLINK)$(END)🎊$(CSI)$(UNBLINK)$(END)"
 
 COMPOSE					:= srcs/docker-compose.yml
+BCOMPOSE					:= srcs_bonus/docker-compose.yml
 
 all: up
 
@@ -57,10 +58,14 @@ tls:
 
 clean:
 	docker compose -f $(COMPOSE) down --volumes
+	docker compose -f $(BCOMPOSE) down --volumes
 	sudo rm -rf ~/data/srcs_*/*
 
 fclean: clean
 	docker container prune -f
 	docker system prune -af
+
+bonus:
+	docker compose -f $(BCOMPOSE) up --build
 
 .PHONY: all up clean fclean config tls

@@ -1,0 +1,79 @@
+services:
+  mariadb:
+    environment:
+      - MYSQL_DATABASE=$MYSQL_DATABASE
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+
+    container_name: mariadb
+    build: requirements/mariadb/
+    volumes:
+     - database:/var/lib/mysql
+    networks:
+      - DMZ
+    restart: always
+
+  wordpress:
+    environment:
+      - MYSQL_DATABASE=$MYSQL_DATABASE
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_HOSTNAME=mariadb
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - REDIS_HOST=redis
+
+    build: requirements/wordpress/
+    container_name: wordpress
+    networks:
+      - DMZ
+    depends_on:
+      - mariadb
+    volumes:
+      - wordpress:/var/www/html/wordpress
+    restart: always
+
+  nginx:
+    build: requirements/nginx/
+    networks:
+      - DMZ
+    ports:
+      - "443:443"
+    container_name: nginx
+    depends_on:
+      - mariadb
+      - wordpress
+    volumes:
+      - wordpress:/var/www/html/wordpress
+    restart: always
+
+  ftp:
+    build: requirements/ftp/
+    container_name: ftp
+    networks:
+      - DMZ
+    volumes:
+      - wordpress:/var/www/html/wordpress
+    depends_on:
+      - wordpress
+    restart: always
+
+
+networks:
+  DMZ:
+
+volumes:
+  wordpress:
+    driver: local
+    driver_opts:
+      device: "$HOME/data/srcs_bonus_wordpress"
+      type: none
+      o: bind
+
+  database:
+    driver: local
+    driver_opts:
+      device: "$HOME/data/srcs_bonus_database"
+      type: none
+      o: bind
+
