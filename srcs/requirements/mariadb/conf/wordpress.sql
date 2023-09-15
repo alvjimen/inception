@@ -394,7 +394,7 @@ CREATE TABLE `wp_users` (
 
 LOCK TABLES `wp_users` WRITE;
 /*!40000 ALTER TABLE `wp_users` DISABLE KEYS */;
-INSERT INTO `wp_users` VALUES (1,'alvjimen','$P$BGOmH66g4JaNdrxhyismYCC1aSkQVK0','alvjimen','alvjimen@student.42madrid.com','https://alvjimen.42.fr','2023-08-10 14:21:12','',0,'alvjimen'),(2,'test','$P$BSaM6UpywQv/sbJ2S88EZP8P//HBro0','test','test@example.net','http://djflas','2023-08-10 14:25:15','',0,'test none');
+INSERT INTO `wp_users` VALUES (1,'alvjimen','$P$BSaM6UpywQv/sbJ2S88EZP8P//HBro0','alvjimen','alvjimen@student.42madrid.com','https://alvjimen.42.fr','2023-08-10 14:21:12','',0,'alvjimen'),(2,'test','$P$BSaM6UpywQv/sbJ2S88EZP8P//HBro0','test','test@example.net','http://djflas','2023-08-10 14:25:15','',0,'test none');
 /*!40000 ALTER TABLE `wp_users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
