@@ -33,6 +33,17 @@ services:
       - wordpress:/var/www/html/wordpress
     restart: always
 
+  adminer:
+    build: requirements/adminer/
+    container_name: adminer
+    networks:
+      - DMZ
+    depends_on:
+      - nginx
+    volumes:
+      - adminer:/usr/share/adminer
+    restart: always
+
   nginx:
     build: requirements/nginx/
     networks:
@@ -45,19 +56,32 @@ services:
       - wordpress
     volumes:
       - wordpress:/var/www/html/wordpress
+      - adminer:/usr/share/adminer
     restart: always
 
-  ftp:
-    build: requirements/ftp/
-    container_name: ftp
-    networks:
-      - DMZ
-    volumes:
-      - wordpress:/var/www/html/wordpress
-    depends_on:
-      - wordpress
-    restart: always
+#  ftp:
+#    build: requirements/ftp/
+#    container_name: ftp
+#    networks:
+#      - DMZ
+#    volumes:
+#      - wordpress:/var/www/html/wordpress
+#    depends_on:
+#      - wordpress
+#    restart: always
+#    ports:
+#      - "20-21"
+#      - "40000-50000"
 
+#  redis_cache:
+#    build: requirements/redis_cache/
+#    container_name: redis_cache
+#    networks:
+#      - DMZ
+#    depends_on:
+#      - mariadb
+#    restart: always
+#
 
 networks:
   DMZ:
@@ -67,6 +91,13 @@ volumes:
     driver: local
     driver_opts:
       device: "$HOME/data/srcs_bonus_wordpress"
+      type: none
+      o: bind
+
+  adminer:
+    driver: local
+    driver_opts:
+      device: "$HOME/data/srcs_bonus_adminer"
       type: none
       o: bind
 

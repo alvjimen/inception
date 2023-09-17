@@ -11,8 +11,10 @@ gpg \
 && echo "deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb $(lsb_release -cs) main" \
 | tee /etc/apt/sources.list.d/redis.list \
 && apt-get update \
-&& apt-get install -y redis
+&& apt-get install -y redis-server
+
+EXPOSE 6379
 
 # start redis-server
-CMD ["redis-server"]
+CMD [ "redis-server", "--protected-mode", "no" ]
 
