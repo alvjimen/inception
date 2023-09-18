@@ -79,10 +79,17 @@ services:
     networks:
       - DMZ
     depends_on:
-      - mariadb
+      - wordpress
     restart: always
 
-
+  python:
+    build: requirements/python/
+    container_name: python
+    networks:
+      - DMZ
+    depends_on:
+      - nginx
+    restart: always
 networks:
   DMZ:
 
