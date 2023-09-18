@@ -11,6 +11,8 @@ then
 	echo "Database already exists"
 else
 
+	echo "Database doesn't exists"
+/etc/init.d/mariadb start
 # Set root option so that connexion without root password is not possible
 script -q -c  mysql_secure_installation <<_EOF_  /dev/null
 
@@ -33,7 +35,7 @@ _EOF_
 
 #Import database
 mysql -uroot -p$MYSQL_ROOT_PASSWORD $MYSQL_DATABASE < /usr/local/bin/wordpress.sql
-
+ echo "Done"
 fi
 
 /etc/init.d/mariadb stop

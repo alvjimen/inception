@@ -6,7 +6,7 @@
 #    By: user <marvin@42.fr>                        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/08/11 18:39:55 by user              #+#    #+#              #
-#    Updated: 2023/09/17 14:09:02 by user             ###   ########.fr        #
+#    Updated: 2023/09/18 16:44:43 by alvjimen         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -43,13 +43,13 @@ BCOMPOSE					:= srcs_bonus/docker-compose.yml
 all: up
 
 config:
-	docker compose -f $(COMPOSE) config
+	docker-compose -f $(COMPOSE) config
 up:
 	mkdir -p ~/data/srcs_wordpress ~/data/srcs_database
-	docker compose -f $(COMPOSE) up --build
+	docker-compose -f $(COMPOSE) up --build
 upd:
 	mkdir -p ~/data/srcs_wordpress ~/data/srcs_database
-	docker compose -f $(COMPOSE) up --build -d
+	docker-compose -f $(COMPOSE) up --build -d
 tls:
 	wget --secure-protocol=TLSv1_2 https://alvjimen.42.fr --no-check-certificate && rm index.html
 	wget --secure-protocol=TLSv1_3 https://alvjimen.42.fr --no-check-certificate && rm index.html
@@ -59,9 +59,9 @@ tls:
 
 
 clean:
-	docker compose -f $(COMPOSE) down --volumes
-	docker compose -f $(BCOMPOSE) down --volumes
-	sudo rm -rf ~/data/srcs_*/*
+	docker-compose -f $(COMPOSE) down --volumes
+	docker-compose -f $(BCOMPOSE) down --volumes
+	rm -rf ~/data/srcs_*/*
 
 fclean: clean
 	docker container prune -f
@@ -69,6 +69,6 @@ fclean: clean
 
 bonus:
 	mkdir -p ~/data/srcs_bonus_wordpress ~/data/srcs_bonus_database ~/data/srcs_bonus_adminer
-	docker compose -f $(BCOMPOSE) up --build
+	docker-compose -f $(BCOMPOSE) up --build
 
 .PHONY: all up clean fclean config tls

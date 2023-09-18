@@ -2,7 +2,8 @@ services:
   mariadb:
     environment:
       - MYSQL_DATABASE=$MYSQL_DATABASE
-      - MYSQL_USER=${MYSQL_USER} - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
 
     container_name: mariadb
@@ -69,9 +70,6 @@ services:
     depends_on:
       - wordpress
     restart: always
-    ports:
-      - "20-21"
-      - "40000-50000"
 
   redis_cache:
     build: requirements/redis_cache/
