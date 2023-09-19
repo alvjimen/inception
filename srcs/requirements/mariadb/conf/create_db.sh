@@ -10,6 +10,7 @@ if [ -d "/var/lib/mysql/$MYSQL_DATABASE" ]
 then
 	echo "Database already exists"
 else
+	mkdir -p /var/lib/mysql/
 
 # Set root option so that connexion without root password is not possible
 script -q -c  mysql_secure_installation <<_EOF_  /dev/null
