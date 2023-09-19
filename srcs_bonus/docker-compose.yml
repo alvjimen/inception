@@ -55,39 +55,40 @@ services:
       - mariadb
       - wordpress
       - adminer
+      - python
     volumes:
       - wordpress:/var/www/html/wordpress
       - adminer:/usr/share/adminer
     restart: always
 
-  ftp:
-    build: requirements/ftp/
-    container_name: ftp
-    networks:
-      - DMZ
-    volumes:
-      - wordpress:/var/www/html/wordpress
-    depends_on:
-      - wordpress
-    restart: always
-
-  redis_cache:
-    build: requirements/redis_cache/
-    container_name: redis_cache
-    networks:
-      - DMZ
-    depends_on:
-      - wordpress
-    restart: always
+    #  ftp:
+    #    build: requirements/ftp/
+    #    container_name: ftp
+    #    networks:
+    #      - DMZ
+    #    volumes:
+    #      - wordpress:/var/www/html/wordpress
+    #    depends_on:
+    #      - wordpress
+    #    restart: always
+    #
+    #  redis_cache:
+    #    build: requirements/redis_cache/
+    #    container_name: redis_cache
+    #    networks:
+    #      - DMZ
+    #    depends_on:
+    #      - wordpress
+    #    restart: always
+    #
 
   python:
     build: requirements/python/
     container_name: python
     networks:
       - DMZ
-    depends_on:
-      - nginx
     restart: always
+
 networks:
   DMZ:
 

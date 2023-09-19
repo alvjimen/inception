@@ -8,7 +8,7 @@ RUN apt-get update \
 && >> cgi-bin/hello.py echo "#!/usr/bin/env python3" \
 && >> cgi-bin/hello.py echo "" \
 && >> cgi-bin/hello.py echo "print(" \
-&& >> cgi-bin/hello.py echo "\"\"\"" \
+&& >> cgi-bin/hello.py echo "\"\"\"\\" \
 && >> cgi-bin/hello.py echo "Content-Type: text/html" \
 && >> cgi-bin/hello.py echo "" \
 && >> cgi-bin/hello.py echo "<!DOCTYPE html>" \
