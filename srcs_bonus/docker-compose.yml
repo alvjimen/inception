@@ -14,25 +14,6 @@ services:
       - DMZ
     restart: always
 
-  wordpress:
-    environment:
-      - MYSQL_DATABASE=$MYSQL_DATABASE
-      - MYSQL_USER=${MYSQL_USER}
-      - MYSQL_HOSTNAME=mariadb
-      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
-      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
-      - REDIS_HOST=redis
-
-    build: requirements/wordpress/
-    container_name: wordpress
-    networks:
-      - DMZ
-    depends_on:
-      - mariadb
-    volumes:
-      - wordpress:/var/www/html/wordpress
-    restart: always
-
   adminer:
     build: requirements/adminer/
     container_name: adminer
@@ -61,26 +42,44 @@ services:
       - adminer:/usr/share/adminer
     restart: always
 
-    #  ftp:
-    #    build: requirements/ftp/
-    #    container_name: ftp
-    #    networks:
-    #      - DMZ
-    #    volumes:
-    #      - wordpress:/var/www/html/wordpress
-    #    depends_on:
-    #      - wordpress
-    #    restart: always
-    #
-    #  redis_cache:
-    #    build: requirements/redis_cache/
-    #    container_name: redis_cache
-    #    networks:
-    #      - DMZ
-    #    depends_on:
-    #      - wordpress
-    #    restart: always
-    #
+  wordpress:
+    environment:
+      - MYSQL_DATABASE=$MYSQL_DATABASE
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_HOSTNAME=mariadb
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - REDIS_HOST=redis_cache
+
+    build: requirements/wordpress/
+    container_name: wordpress
+    networks:
+      - DMZ
+    depends_on:
+      - mariadb
+    volumes:
+      - wordpress:/var/www/html/wordpress
+    restart: always
+
+  ftp:
+    build: requirements/ftp/
+    container_name: ftp
+    networks:
+      - DMZ
+    volumes:
+      - wordpress:/var/www/html/wordpress
+    depends_on:
+      - wordpress
+    restart: always
+   
+  redis_cache:
+    build: requirements/redis_cache/
+    container_name: redis_cache
+    networks:
+      - DMZ
+    depends_on:
+      - wordpress
+    restart: always
 
   python:
     build: requirements/python/

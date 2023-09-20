@@ -27,7 +27,8 @@ RUN	cd /var/www/html/\
 && tar -xzvf latest.tar.gz\
 && rm -rf latest.tar.gz
 
-RUN chmod -R 777 /var/www/html/wordpress/
+RUN chmod -R 777 /var/www/html/wordpress/ \
+&& chown -R www-data: /var/www/html/wordpress
 #Launch script
 
 RUN chmod +x /usr/local/bin/create_wordpress.sh

@@ -10,6 +10,7 @@ else
 	mv /var/www/html/www.conf /etc/php/7.4/fpm/pool.d/
 
 	#Inport env variables in the config file
+	chmod -R www-data: /var/www/html/
 	cd /var/www/html/wordpress
 	sed -i "s/username_here/$MYSQL_USER/g" wp-config-sample.php
 	sed -i "s/password_here/$MYSQL_PASSWORD/g" wp-config-sample.php

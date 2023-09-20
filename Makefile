@@ -36,6 +36,11 @@ END						:=	m
 SHELL					:=	/bin/sh
 DIR_DUP					=	mkdir -p $(@D)
 END-RULE				=	@echo "$(CSI)$(BLINK)$(END)🎉🎊$(CSI)$(UNBLINK)$(END)$(CSI)$(FOREGROUND)$(GREEN)$(END) $@ $(CSI)$(END)$(CSI)$(BLINK)$(END)🎊$(CSI)$(UNBLINK)$(END)"
+ifeq ($(shell uname), Linux)
+	DOCKERCOMPOSE:=docker compose
+else
+	DOCKERCOMPOSE:=docker-compose
+endif
 
 COMPOSE					:= srcs/docker-compose.yml
 BCOMPOSE					:= srcs_bonus/docker-compose.yml
@@ -43,13 +48,13 @@ BCOMPOSE					:= srcs_bonus/docker-compose.yml
 all: up
 
 config:
-	docker-compose -f $(COMPOSE) config
+	$(DOCKERCOMPOSE) -f $(COMPOSE) config
 up:
 	mkdir -p ~/data/srcs_wordpress ~/data/srcs_database
-	docker-compose -f $(COMPOSE) up --build
+	$(DOCKERCOMPOSE) -f $(COMPOSE) up --build
 upd:
 	mkdir -p ~/data/srcs_wordpress ~/data/srcs_database
-	docker-compose -f $(COMPOSE) up --build -d
+	$(DOCKERCOMPOSE) -f $(COMPOSE) up --build -d
 tls:
 	wget --secure-protocol=TLSv1_2 https://alvjimen.42.fr --no-check-certificate && rm index.html
 	wget --secure-protocol=TLSv1_3 https://alvjimen.42.fr --no-check-certificate && rm index.html
@@ -59,8 +64,8 @@ tls:
 
 
 clean:
-	docker-compose -f $(COMPOSE) down --volumes
-	docker-compose -f $(BCOMPOSE) down --volumes
+	$(DOCKERCOMPOSE) -f $(COMPOSE) down --volumes
+	$(DOCKERCOMPOSE) -f $(BCOMPOSE) down --volumes
 	rm -rf ~/data/srcs_*/*
 
 fclean: clean
@@ -69,6 +74,6 @@ fclean: clean
 
 bonus:
 	mkdir -p ~/data/srcs_bonus_wordpress ~/data/srcs_bonus_database ~/data/srcs_bonus_adminer
-	docker-compose -f $(BCOMPOSE) up --build
+	$(DOCKERCOMPOSE) -f $(BCOMPOSE) up --build
 
 .PHONY: all up clean fclean config tls
