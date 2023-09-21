@@ -20,6 +20,6 @@ else
 	mv wp-config-sample.php wp-config.php
 	# Installing WP
 	wget https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
-	chmod +x wp-cli.phar && ./wp-cli.phar plugin install user-switching --activate --allow-root
+	chmod +x wp-cli.phar && ./wp-cli.phar plugin install redis-object-cache --activate --allow-root
 fi
 exec "$@"
