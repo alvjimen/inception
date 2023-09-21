@@ -12,7 +12,7 @@ services:
      - database:/var/lib/mysql
     networks:
       - DMZ
-    restart: always
+    restart: unless-stopped
 
   wordpress:
     environment:
@@ -30,7 +30,7 @@ services:
       - mariadb
     volumes:
       - wordpress:/var/www/html/wordpress
-    restart: always
+    restart: unless-stopped
 
   nginx:
     build: requirements/nginx/
@@ -44,7 +44,7 @@ services:
       - wordpress
     volumes:
       - wordpress:/var/www/html/wordpress
-    restart: always
+    restart: unless-stopped
 
 networks:
   DMZ:
