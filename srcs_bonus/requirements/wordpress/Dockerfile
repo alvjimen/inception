@@ -16,7 +16,10 @@ php-mbstring \
 #Create the folder to enable php start
 RUN mkdir /run/php
 
+#Copy the necessary tools to download wordpress
 
+COPY ./conf/www.conf /var/www/html/
+COPY ./conf/create_wordpress.sh /usr/local/bin
 
 #Download wordpress
 RUN	cd /var/www/html/\
@@ -26,12 +29,8 @@ RUN	cd /var/www/html/\
 
 RUN chmod -R 777 /var/www/html/wordpress/ \
 && chown -R www-data: /var/www/html/wordpress
-
-#Copy the necessary tools to download wordpress
-COPY ./conf/www.conf /var/www/html/
-COPY ./conf/create_wordpress.sh /usr/local/bin
-RUN chmod +x /usr/local/bin/create_wordpress.sh
-
 #Launch script
+
+RUN chmod +x /usr/local/bin/create_wordpress.sh
 ENTRYPOINT ["create_wordpress.sh"]
 CMD [ "/usr/sbin/php-fpm7.4", "-F" ]
