@@ -93,15 +93,15 @@ services:
       - DMZ
     restart: unless-stopped
 
-  pontainer:
-    build: requirements/portainer/
-    container_name: portainer
-    networks:
-      - DMZ
-    volumes:
-      - portainer:/data
-      - /var/run/docker.sock:/var/run/docker.sock
-    restart: unless-stopped
+    #portainer:
+    #build: requirements/portainer/
+    #container_name: portainer
+    #networks:
+    #  - DMZ
+    #volumes:
+    #  - portainer:/data
+    #  - /var/run/docker.sock:/var/run/docker.sock
+    #restart: unless-stopped
 
 networks:
   DMZ:

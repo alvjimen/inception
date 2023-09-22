@@ -19,7 +19,7 @@ RUN mkdir /run/php
 #Copy the necessary tools to download wordpress
 
 COPY ./conf/www.conf /var/www/html/
-COPY ./conf/create_wordpress.sh /usr/local/bin
+mv /var/www/html/www.conf /etc/php/7.4/fpm/pool.d/
 
 #Download wordpress
 RUN	cd /var/www/html/\
@@ -27,10 +27,12 @@ RUN	cd /var/www/html/\
 && tar -xzvf latest.tar.gz\
 && rm -rf latest.tar.gz
 
-RUN chmod -R 777 /var/www/html/wordpress/ \
-&& chown -R www-data: /var/www/html/wordpress
 #Launch script
+COPY ./conf/create_wordpress.sh /usr/local/bin
 
 RUN chmod +x /usr/local/bin/create_wordpress.sh
 ENTRYPOINT ["create_wordpress.sh"]
+
+RUN chmod -R 777 /var/www/html/wordpress/ \
+&& chown -R www-data: /var/www/html/wordpress
 CMD [ "/usr/sbin/php-fpm7.4", "-F" ]
