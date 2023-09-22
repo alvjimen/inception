@@ -6,7 +6,7 @@
 #    By: user <marvin@42.fr>                        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/08/11 18:39:55 by user              #+#    #+#              #
-#    Updated: 2023/09/18 16:44:43 by alvjimen         ###   ########.fr        #
+#    Updated: 2023/09/22 12:57:43 by alvjimen         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -73,7 +73,7 @@ fclean: clean
 	docker system prune -af
 
 bonus:
-	mkdir -p ~/data/srcs_bonus_wordpress ~/data/srcs_bonus_database ~/data/srcs_bonus_adminer
+	mkdir -p ~/data/srcs_bonus_wordpress ~/data/srcs_bonus_database ~/data/srcs_bonus_adminer ~/data/srcs_bonus_container
 	$(DOCKERCOMPOSE) -f $(BCOMPOSE) up --build
 
 .PHONY: all up clean fclean config tls
