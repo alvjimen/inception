@@ -21,6 +21,6 @@ else
 	# Installing redis-object-cache
 	chmod +x wp-cli.phar && ./wp-cli.phar plugin install redis-object-cache --activate --allow-root
 	#Configuring REDIS-object-cache
-	sed -i "s/<?php/<?php\ndefine('WP_REDIS_HOST', \'$REDIS_HOST\');\ndefine('WP_REDIS_PORT', '6379');/" wp-config.php
+	sed -i "s/<?php/<?php\ndefine('ENABLE_CACHE', TRUE);\ndefine('WP_REDIS_HOST', \'$REDIS_HOST\');\ndefine('WP_REDIS_PORT', '6379');/" wp-config.php
 fi
 exec "$@"
