@@ -21,8 +21,6 @@ services:
   adminer:
     build: requirements/adminer/
     container_name: adminer
-    depends_on:
-      - mariadb
     networks:
       - DMZ
     volumes:
@@ -73,8 +71,9 @@ services:
       - DMZ
     volumes:
       - wordpress:/var/www/html/wordpress
-    depends_on:
-      - wordpress
+    ports:
+      - "20-21:20-21"
+      - "40000-40100:40000-40100"
     restart: unless-stopped
 
   redis_cache:
@@ -82,8 +81,6 @@ services:
     container_name: redis_cache
     networks:
       - DMZ
-    depends_on:
-      - wordpress
     restart: unless-stopped
 
   python:
@@ -121,12 +118,12 @@ volumes:
       type: none
       o: bind
 
-  portainer:
-    driver: local
-    driver_opts:
-      device: "$HOME/data/srcs_bonus_portainer"
-      type: none
-      o: bind
+#  portainer:
+#    driver: local
+#    driver_opts:
+#      device: "$HOME/data/srcs_bonus_portainer"
+#      type: none
+#      o: bind
 
   database:
     driver: local
@@ -134,12 +131,3 @@ volumes:
       device: "$HOME/data/srcs_bonus_database"
       type: none
       o: bind
-
-
-  database:
-    driver: local
-    driver_opts:
-      device: "$HOME/data/srcs_bonus_database"
-      type: none
-      o: bind
-
