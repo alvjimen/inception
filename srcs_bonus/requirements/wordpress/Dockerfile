@@ -21,12 +21,14 @@ RUN mkdir /run/php
 
 COPY ./conf/www.conf /var/www/html/
 RUN mv /var/www/html/www.conf /etc/php/7.4/fpm/pool.d/
-
-#Download wordpress
-#RUN	cd /var/www/html/\
-#&& wget https://wordpress.org/latest.tar.gz\
-#&& tar -xzvf latest.tar.gz\
-#&& rm -rf latest.tar.gz
+#COPY ./conf/www.conf /etc/php/7.4/fpm/pool.d/
+# Installing wp-cli
+WORKDIR /var/www/html/wordpress
+RUN wget https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar \
+&& chmod +x wp-cli.phar \
+&& mv wp-cli.phar /usr/local/bin/wp \
+&& wp cli update --allow-root \
+&& wp core download --allow-root
 
 #Launch script
 COPY ./conf/create_wordpress.sh /usr/local/bin

@@ -1,22 +1,15 @@
 #!/bin/sh
-
 if [ -f /var/www/html/wordpress/wp-config.php ]
 then
 	echo "wordpress already downloaded"
 else
 	echo "configuration wordpress ..."
-	#Update configuration file
-	rm -rf /etc/php/7.4/fpm/pool.d/www.conf
-	mv /var/www/html/www.conf /etc/php/7.4/fpm/pool.d/
-
-	#Inport env variables in the config file
-	chmod -R www-data: /var/www/html/
 	cd /var/www/html/wordpress
-	sed -i "s/username_here/$MYSQL_USER/g" wp-config-sample.php
-	sed -i "s/password_here/$MYSQL_PASSWORD/g" wp-config-sample.php
-	sed -i "s/localhost/$MYSQL_HOSTNAME/g" wp-config-sample.php
-	sed -i "s/database_name_here/$MYSQL_DATABASE/g" wp-config-sample.php
-	mv wp-config-sample.php wp-config.php
+	echo config create
+	wp config create --allow-root --dbhost=$MYSQL_HOSTNAME --dbpass=$MYSQL_PASSWORD --dbuser=$MYSQL_USER --dbname=$MYSQL_DATABASE
+	wp db create --allow-root
+	wp core install --url=alvjimen.42.fr --title=alvjimen --admin_user=alvjimen --admin_password=a --admin_email=alvjimen@duck.com --allow-root
+	echo "New user"
+	wp user create test test@example.com --role=author --user_pass=a --allow-root	
 fi
-
 exec "$@"
