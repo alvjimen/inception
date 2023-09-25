@@ -11,11 +11,10 @@ RUN sed -i "s/#write_enable/write_enable/"  /etc/vsftpd.conf \
 && echo "pasv_min_port=40000\npasv_max_port=40100" >> /etc/vsftpd.conf \
 && echo "allow_writeable_chroot=YES" >> /etc/vsftpd.conf \
 && mkdir -p /var/run/vsftpd/empty /var/www/html/wordpress
-# This is should make a entrypoint and assign a var
+
 # configurate the user on vsftpd
-RUN echo "wp" >> /etc/vsftpd.userlist \
-&& useradd wp -M -d /var/www/html/wordpress/ \
-&& echo "a\na\n"| passwd wp
+COPY ./tools/user.sh /user.sh
+ENTRYPOINT ["bash",  "/user.sh" ]
 
 EXPOSE 20-21
 EXPOSE 40000-40100

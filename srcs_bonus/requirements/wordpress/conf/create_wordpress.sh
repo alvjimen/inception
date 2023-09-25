@@ -14,9 +14,9 @@ else
 	echo config create
 	wp config create --allow-root --dbhost=$MYSQL_HOSTNAME --dbpass=$MYSQL_PASSWORD --dbuser=$MYSQL_USER --dbname=$MYSQL_DATABASE
 	wp db create --allow-root
-	wp core install --url=alvjimen.42.fr --title=alvjimen --admin_user=alvjimen --admin_password=a --admin_email=alvjimen@duck.com --allow-root
+	wp core install --url=$WP_URL --title=$WP_TITLE --admin_user=$WP_ADMIN --admin_password=$WP_ADMIN_PASS --admin_email=$WP_ADMIN_MAIL --allow-root
 	echo "New user"
-	wp user create test test@example.com --role=author --user_pass=a --allow-root	
+	wp user create $WP_NEW_USER_NAME $WP_NEW_USER_MAIL --role=$WP_NEW_USER_ROLE --user_pass=$WP_NEW_USER_PASS --allow-root	
 	wp plugin install redis-cache --allow-root
 	echo " #Configuring REDIS-object-cache"
 	sed -i "s/<?php/<?php\ndefine('WP_REDIS_HOST', \'$REDIS_HOST\');\ndefine('WP_REDIS_PORT', '6379');/" wp-config.php
