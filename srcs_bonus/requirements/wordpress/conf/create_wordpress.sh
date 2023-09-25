@@ -30,6 +30,6 @@ else
 	wp plugin activate redis-cache --allow-root
 	# add a new user
 	echo "New user"
-	wp user create test test@example.com --role=author --user_password=a --allow-root	
+	wp user create test test@example.com --role=author --user_pass=a --allow-root	
 fi
 exec "$@"

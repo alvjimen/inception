@@ -66,14 +66,14 @@ tls:
 clean:
 	$(DOCKERCOMPOSE) -f $(COMPOSE) down --volumes
 	$(DOCKERCOMPOSE) -f $(BCOMPOSE) down --volumes
-	rm -rf ~/data/srcs_*/*
+	rm -rf ~/data/srcs_*/
 
 fclean: clean
 	docker container prune -f
 	docker system prune -af
 
 bonus:
-	mkdir -p ~/data/srcs_bonus_wordpress ~/data/srcs_bonus_database ~/data/srcs_bonus_adminer ~/data/srcs_bonus_container
+	mkdir -p ~/data/srcs_bonus_wordpress ~/data/srcs_bonus_database ~/data/srcs_bonus_adminer ~/data/srcs_bonus_portainer
 	$(DOCKERCOMPOSE) -f $(BCOMPOSE) up --build
 
 .PHONY: all up clean fclean config tls

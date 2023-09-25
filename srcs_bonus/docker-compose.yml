@@ -90,15 +90,17 @@ services:
       - DMZ
     restart: unless-stopped
 
-    #portainer:
-    #build: requirements/portainer/
-    #container_name: portainer
-    #networks:
-    #  - DMZ
-    #volumes:
-    #  - portainer:/data
-    #  - /var/run/docker.sock:/var/run/docker.sock
-    #restart: unless-stopped
+  portainer:
+    build: requirements/portainer/
+    container_name: portainer
+    networks:
+      - DMZ
+    volumes:
+      - portainer:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "9443:9443"
+    restart: unless-stopped
 
 networks:
   DMZ:
@@ -118,12 +120,12 @@ volumes:
       type: none
       o: bind
 
-#  portainer:
-#    driver: local
-#    driver_opts:
-#      device: "$HOME/data/srcs_bonus_portainer"
-#      type: none
-#      o: bind
+  portainer:
+    driver: local
+    driver_opts:
+      device: "$HOME/data/srcs_bonus_portainer"
+      type: none
+      o: bind
 
   database:
     driver: local
