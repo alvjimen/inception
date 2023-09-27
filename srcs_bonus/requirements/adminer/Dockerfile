@@ -4,13 +4,13 @@ FROM debian:bullseye
 
 RUN apt-get update && apt-get -y install \
 wget \
-php \
-php-cgi \
-php-mysql \
-php-pgsql \
-php-pgsql \
-php-fpm \
-php-mbstring \
+php7.4 \
+php7.4-cgi \
+php7.4-mysql \
+php7.4-pgsql \
+php7.4-pgsql \
+php7.4-fpm \
+php7.4-mbstring \
 && rm -rf /var/lib/apt/lists/*
 
 #Create the folder to enable php start

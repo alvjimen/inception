@@ -7,6 +7,7 @@ else
 	cd /var/www/html/wordpress
 	echo config create
 	wp config create --allow-root --dbhost=$MYSQL_HOSTNAME --dbpass=$MYSQL_PASSWORD --dbuser=$MYSQL_USER --dbname=$MYSQL_DATABASE
+	echo $WP_URL
 	wp db create --allow-root
 	wp core install --url=$WP_URL --title=$WP_TITLE --admin_user=$WP_ADMIN --admin_password=$WP_ADMIN_PASS --admin_email=$WP_ADMIN_MAIL --allow-root
 	echo "New user"

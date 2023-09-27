@@ -4,13 +4,14 @@ FROM debian:bullseye
 
 RUN apt-get update && apt-get -y install \
 wget \
-php \
-php-cgi \
-php-mysql \
-php-fpm \
-php-pdo \
-php-gd php-cli \
-php-mbstring \
+php7.4 \
+php7.4-cgi \
+php7.4-mysql \
+php7.4-fpm \
+php7.4-pdo \
+php7.4-gd \
+php7.4-cli \
+php7.4-mbstring \
 default-mysql-client \
 && rm -rf /var/lib/apt/lists/*
 
