@@ -1,2 +1,0 @@
-- change location of volumen u should crete the dir and delete her content when u doesn't want her content: https://stackoverflow.com/questions/36387032/how-to-set-a-path-on-host-for-a-named-volume-in-docker-compose-yml[201~
-- bug volumes in use with docker compose `docker compose down --volumes` || `docker compose down -v`

@@ -16,6 +16,7 @@ services:
     networks:
       - DMZ
     restart: unless-stopped
+    image: mariadb
 
   wordpress:
     environment:
@@ -44,6 +45,7 @@ services:
     volumes:
       - wordpress:/var/www/html/wordpress
     restart: unless-stopped
+    image: wordpress
 
   nginx:
     build: requirements/nginx/
@@ -58,6 +60,7 @@ services:
     volumes:
       - wordpress:/var/www/html/wordpress
     restart: unless-stopped
+    image: nginx
 
 networks:
   DMZ:
@@ -66,14 +69,14 @@ volumes:
   wordpress:
     driver: local
     driver_opts:
-      device: "$HOME/data/srcs_wordpress"
+      device: "/home/alvjimen/data/srcs_wordpress"
       type: none
       o: bind
 
   database:
     driver: local
     driver_opts:
-      device: "$HOME/data/srcs_database"
+      device: "/home/alvjimen/data/srcs_database"
       type: none
       o: bind
 

@@ -50,7 +50,7 @@ all: up
 config:
 	$(DOCKERCOMPOSE) -f $(COMPOSE) config
 up:
-	mkdir -p ~/data/srcs_wordpress ~/data/srcs_database
+	mkdir -p /home/alvjimen/data/srcs_wordpress /home/alvjimen/data/srcs_database
 	$(DOCKERCOMPOSE) -f $(COMPOSE) up --build
 upd:
 	mkdir -p ~/data/srcs_wordpress ~/data/srcs_database
@@ -66,7 +66,7 @@ tls:
 clean:
 	$(DOCKERCOMPOSE) -f $(COMPOSE) down --volumes
 	$(DOCKERCOMPOSE) -f $(BCOMPOSE) down --volumes
-	rm -rf ~/data/srcs_*/
+	rm -rf /home/alvjimen/data/srcs_*/
 
 fclean: clean
 	docker container prune -f
