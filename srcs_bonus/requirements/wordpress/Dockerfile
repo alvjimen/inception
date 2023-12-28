@@ -13,6 +13,7 @@ php7.4-gd \
 php7.4-cli \
 php7.4-mbstring \
 default-mysql-client \
+sendmail \
 && rm -rf /var/lib/apt/lists/*
 
 #Create the folder to enable php start
