@@ -23,5 +23,6 @@ else
 	# allow filesystem redis
 	sed -i "s/<?php/<?php\ndefine('FS_METHOD', 'direct');/" wp-config.php	
 	wp plugin activate redis-cache --allow-root
+	echo "The compose is finish"
 fi
 exec "$@"

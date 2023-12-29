@@ -11,6 +11,7 @@ RUN openssl req -newkey rsa:4096 -x509 -sha256 -days 365 -nodes -out /etc/ssl/al
 
 #Copy the new configuration inside nginx
 COPY conf/nginx.conf /etc/nginx/conf.d
+RUN chmod 777 /etc/nginx/conf.d/nginx.conf
 
 EXPOSE 443
 

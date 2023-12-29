@@ -26,6 +26,7 @@ services:
     volumes:
       - adminer:/usr/share/adminer
     restart: unless-stopped
+    image: mariadb
 
   nginx:
     build: requirements/nginx/
@@ -43,6 +44,7 @@ services:
       - wordpress:/var/www/html/wordpress
       - adminer:/usr/share/adminer
     restart: unless-stopped
+    image: nginx
 
   wordpress:
     environment:
@@ -72,6 +74,7 @@ services:
     volumes:
       - wordpress:/var/www/html/wordpress
     restart: unless-stopped
+    image: wordpress
 
   ftp:
     environment:
@@ -88,6 +91,7 @@ services:
       - "20-21:20-21"
       - "40000-40100:40000-40100"
     restart: unless-stopped
+    image: ftp
 
   redis_cache:
     build: requirements/redis_cache/
@@ -95,6 +99,7 @@ services:
     networks:
       - DMZ
     restart: unless-stopped
+    image: redis_cache
 
   python:
     build: requirements/python/
@@ -102,6 +107,7 @@ services:
     networks:
       - DMZ
     restart: unless-stopped
+    image: python
 
   portainer:
     build: requirements/portainer/
@@ -114,6 +120,7 @@ services:
     ports:
       - "9443:9443"
     restart: unless-stopped
+    image: portainer
 
 networks:
   DMZ:
@@ -122,27 +129,27 @@ volumes:
   wordpress:
     driver: local
     driver_opts:
-      device: "$HOME/data/srcs_bonus_wordpress"
+      device: "/home/alvjimen/data/srcs_bonus_wordpress"
       type: none
       o: bind
 
   adminer:
     driver: local
     driver_opts:
-      device: "$HOME/data/srcs_bonus_adminer"
+      device: "/home/alvjimen/data/srcs_bonus_adminer"
       type: none
       o: bind
 
   portainer:
     driver: local
     driver_opts:
-      device: "$HOME/data/srcs_bonus_portainer"
+      device: "/home/alvjimen/data/srcs_bonus_portainer"
       type: none
       o: bind
 
   database:
     driver: local
     driver_opts:
-      device: "$HOME/data/srcs_bonus_database"
+      device: "/home/alvjimen/data/srcs_bonus_database"
       type: none
       o: bind
