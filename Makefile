@@ -73,7 +73,7 @@ fclean: clean
 	docker system prune -af
 
 bonus:
-	mkdir -p ~/data/srcs_bonus_wordpress ~/data/srcs_bonus_database ~/data/srcs_bonus_adminer ~/data/srcs_bonus_portainer
+	mkdir -p /home/alvjimen/data/srcs_bonus_wordpress /home/alvjimen/data/srcs_bonus_database /home/alvjimen/data/srcs_bonus_adminer /home/alvjimen/data/srcs_bonus_portainer
 	$(DOCKERCOMPOSE) -f $(BCOMPOSE) up --build
 
 .PHONY: all up clean fclean config tls
