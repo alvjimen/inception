@@ -6,7 +6,7 @@
 #    By: user <marvin@42.fr>                        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/08/11 18:39:55 by user              #+#    #+#              #
-#    Updated: 2023/09/22 12:57:43 by alvjimen         ###   ########.fr        #
+#    Updated: 2024/01/02 13:56:58 by alvjimen         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -43,7 +43,7 @@ else
 endif
 
 COMPOSE					:= srcs/docker-compose.yml
-BCOMPOSE					:= srcs_bonus/docker-compose.yml
+BCOMPOSE					:= srcs/requirements/bonus/docker-compose.yml
 
 all: up
 
